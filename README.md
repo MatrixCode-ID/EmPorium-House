@@ -83,7 +83,7 @@ Maintainers: [development workspace, first-clone setup, CI and product releases]
 
 ## Requirements
 
-- .NET SDK 10 (the WPF client needs Windows).
+- .NET SDK 11 (the WPF client needs Windows).
 - Access to nuget.org for the engine packages (`EmSys.Api.Core`, `EmSys.Libs`, `EmSys.Ui.Wpf.Core`). Their version is the `EmSysVersion` property in [`Directory.Build.props`](Directory.Build.props); no em-system checkout is needed.
 - A SQL Server database with the em-system schema. The scripts live in em-system ([`doc/sqlscript/mssql`](https://github.com/MatrixCode-ID/em-system/tree/main/doc/sqlscript/mssql)); see [Prepare the database](#prepare-the-database). EmPorium House can share the same database as an em-system server, so both see the same users and credentials.
 

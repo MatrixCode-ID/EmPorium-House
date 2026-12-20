@@ -101,7 +101,7 @@ dotnet build src/backend/EmPoriumHouse.Api.slnx
 dotnet build src/frontend/EmPoriumHouse.Ui.Wpf.slnx
 ```
 
-Persyaratan: .NET SDK 10, Windows untuk host WPF, dan akses ke nuget.org untuk paket `EmSys.*`.
+Persyaratan: .NET SDK 11, Windows untuk host WPF, dan akses ke nuget.org untuk paket `EmSys.*`.
 
 `EmPoriumHouse.Api` membaca `emapi-config.json` (class engine `EmApiConfig`, format sama dengan em-system) dari `$(ArtefactsPath)config\` (bawaan `..\.artefacts\EmPorium\config\`, di luar repo) lewat `Helper.ApplyConfig(builder)`; berkas disalin ke output build dan tidak ikut publish. `EM_API_CONFIG` dapat menunjuk path lain, dan `EM_DB_CONNECTION_STRING`, `EM_DB_PROVIDER`, `EM_ADMIN_INITIAL_PASSWORD`, `EM_DEBUG_TOKEN` mengesampingkan isi berkas. Contoh: [emapi-config.example.json](src/backend/EmPoriumHouse.Api/emapi-config.example.json). Container (Compose) memakai berkas terpisah `emapi-config.docker.json` di folder artefak yang sama (database host ditulis `host.docker.internal,1433`), dipasang sebagai Compose secret (bind mount read-only) ke `/run/secrets/emapi-config` dengan `EM_API_CONFIG`; path di host lewat `EM_API_CONFIG_FILE` di `.env`. `.env` hanya berisi pengaturan Compose, bukan `EM_DB_*`. Port lokal: `http://localhost:5232` dan `https://localhost:7260`, berbeda dari `Em.Api` (5132/7160) supaya keduanya bisa jalan bersamaan.
 

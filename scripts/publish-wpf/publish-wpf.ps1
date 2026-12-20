@@ -7,7 +7,7 @@ Versi    : cara kerjanya sama dengan skrip container (scripts\upload-api-ghcr): 
            upload-api-ghcr\channel.ps1 dan versioning.ps1, menanyakan channel (release, beta, alpha, prealpha) dan
            versi target, lalu menghitung nomor build berikutnya dari riwayat di GitHub (Release dan tag v*).
            Hasil: <MAJOR.MINOR.PATCH>-<channel>.<N>, mis. 0.1.0-alpha.1; build yang belum diunggah tidak memakai nomor.
-Prasyarat: Windows, .NET SDK 10, akses ke nuget.org (restore paket engine dan runtime pack win-x64),
+Prasyarat: Windows, .NET SDK 11, akses ke nuget.org (restore paket engine dan runtime pack win-x64),
            GitHub CLI (gh) sudah login (gh auth login) untuk membaca riwayat versi dan mengunggah.
 Parameter: -Version        lewati pertanyaan dan pakai versi lengkap ini, mis. 0.1.0-alpha.2 (tetap dicek ke GitHub).
            -Repo           repo GitHub untuk Release (default MatrixCode-ID/EmPorium-House).
@@ -60,7 +60,7 @@ foreach ($shared in 'versioning.ps1', 'channel.ps1') {
 }
 
 if (-not $IsWindows -and $PSVersionTable.PSEdition -eq 'Core') { throw 'Klien WPF hanya bisa dibangun di Windows.' }
-if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) { throw 'dotnet tidak ditemukan di PATH. Pasang .NET SDK 10.' }
+if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) { throw 'dotnet tidak ditemukan di PATH. Pasang .NET SDK 11.' }
 if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { throw 'gh (GitHub CLI) tidak ditemukan di PATH. Pasang dari https://cli.github.com lalu jalankan: gh auth login' }
 if (-not (Test-Path -LiteralPath $appProject -PathType Leaf)) { throw "Berkas tidak ditemukan: $appProject" }
 & gh auth status *> $null

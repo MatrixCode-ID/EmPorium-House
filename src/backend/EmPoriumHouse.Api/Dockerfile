@@ -1,8 +1,9 @@
 # Match the engine host: upstream Alpine, SDK installed only in the build stage.
-ARG ALPINE_VERSION=3.23
+# Alpine 3.25 is the first release whose community repository carries the .NET 11 packages.
+ARG ALPINE_VERSION=3.25
 FROM alpine:${ALPINE_VERSION} AS base
 ARG TZ=UTC
-RUN apk add --no-cache aspnetcore10-runtime icu-data-full tzdata krb5 \
+RUN apk add --no-cache aspnetcore11-runtime icu-data-full tzdata krb5 \
     iputils traceroute nano
 ENV TZ=${TZ} \
     ASPNETCORE_URLS=http://+:8080 \
@@ -12,7 +13,7 @@ WORKDIR /app
 EXPOSE 8080
 
 FROM base AS build
-RUN apk add --no-cache dotnet10-sdk
+RUN apk add --no-cache dotnet11-sdk
 ARG BUILD_CONFIGURATION=Release
 # Optional version override (release.yml and the WPF publisher pass it); empty keeps Directory.Build.props.
 ARG APP_VERSION=

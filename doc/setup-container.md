@@ -1,6 +1,6 @@
 # Setup container EmPorium House API
 
-Panduan ini menjalankan host `EmPoriumHouse.Api` dari repo ini memakai Docker Compose atau `docker run`. Image dibangun dari [Dockerfile](../src/backend/EmPoriumHouse.Api/Dockerfile). Image berbasis Alpine 3.23: SDK .NET 10 hanya dipakai di stage build, sedangkan image akhir hanya berisi ASP.NET runtime. Build image tidak memerlukan SDK .NET di mesin lokal, dan engine diambil dari paket `EmSys.*` di nuget.org (versi `EmSysVersion` di `Directory.Build.props`), jadi checkout em-system tidak diperlukan.
+Panduan ini menjalankan host `EmPoriumHouse.Api` dari repo ini memakai Docker Compose atau `docker run`. Image dibangun dari [Dockerfile](../src/backend/EmPoriumHouse.Api/Dockerfile). Image berbasis Alpine 3.25 (rilis pertama yang membawa paket .NET 11): SDK .NET 11 hanya dipakai di stage build, sedangkan image akhir hanya berisi ASP.NET runtime. Build image tidak memerlukan SDK .NET di mesin lokal, dan engine diambil dari paket `EmSys.*` di nuget.org (versi `EmSysVersion` di `Directory.Build.props`), jadi checkout em-system tidak diperlukan.
 
 Kecuali disebutkan lain, semua perintah dijalankan lewat PowerShell dari **root repo**.
 
@@ -255,7 +255,7 @@ Kedua cara memakai volume yang berbeda: Compose dari source memakai `emporium-ho
 | `ASPNETCORE_ENVIRONMENT` | ASP.NET Core | Compose: `Development`; tanpa override: `Production` | Gunakan `Production` untuk deployment. Dockerfile tidak menetapkan variabel ini. |
 | `BUILD_CONFIGURATION` | Build argument | `Release` | Konfigurasi `dotnet publish` (`Release` atau `Debug`). Untuk `docker build`, pakai `--build-arg`. |
 | `TZ` | Build argument dan runtime | Compose: `Asia/Jakarta`; Dockerfile: `UTC` | Timezone IANA untuk build dan runtime. Waktu yang disimpan atau dicatat eksplisit sebagai UTC tetap UTC. |
-| `ALPINE_VERSION` | Build argument | `3.23` | Versi base image. Ganti lewat `docker build --build-arg ALPINE_VERSION=...` dan pastikan paket .NET 10 tersedia. Compose tidak meneruskan nilai ini. |
+| `ALPINE_VERSION` | Build argument | `3.25` | Versi base image. Ganti lewat `docker build --build-arg ALPINE_VERSION=...` dan pastikan paket .NET 11 (`aspnetcore11-runtime`, `dotnet11-sdk`) tersedia. Compose tidak meneruskan nilai ini. |
 | `ASPNETCORE_URLS` | ASP.NET Core | `http://+:8080` | Alamat listen internal. Jika diubah lewat `docker run`, sesuaikan target port `--publish`. |
 
 Timeout HTTP, rate limit, proxy, retensi session token, dan path serta batas storage (CDN, registry, NuGet) diatur di berkas config. Fitur yang aktif diatur di bagian `modules` berkas config (`containerRegistry` bawaan on, `cdn` dan `nuget` bawaan off) atau lewat `EM_MODULE_CONTAINERREGISTRY`, `EM_MODULE_CDN`, `EM_MODULE_NUGET` (`true`/`false`) yang mengesampingkan berkas; lihat [Program.cs](../src/backend/EmPoriumHouse.Api/Program.cs). Client desktop mengikuti server: fitur yang mati tidak mendapat kartu di home.
